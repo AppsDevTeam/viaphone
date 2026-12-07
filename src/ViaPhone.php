@@ -51,7 +51,8 @@ class ViaPhone
 
 		$response = $this->client->request($method, $url, $options);
 
-		if ($response->getHeader('Content-Type')[0] === 'audio/mpeg') {
+		// Nahrávky jsou i Ogg/WAV (audio/ogg, audio/x-wav), ne jen audio/mpeg - jinak by se binární tělo parsovalo jako JSON
+		if (stripos($response->getHeaderLine('Content-Type'), 'audio/') === 0) {
 			return $response;
 		}
 
